@@ -23,6 +23,10 @@ char* getMonthName(int month)
 }
 bool isLeapYear(int year)
 {
+	//Julian
+	if (year < 1582) 
+		return (year % 4 == 0);
+	//Gregorian
 	return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
@@ -33,12 +37,22 @@ int getDaysInMonth(int year, int month) {
 	return days[month - 1];
 }
 
-//using Sakamoto algorithm
+//using Sakamoto algorithm and Julian calendar algorithm
 int getWeekDay(int year, int month, int day) { // month: 1–12, day: 1–31
 	static int t[] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
+	bool isJulian = (year < 1582) || (year == 1582 && month < 10);
+	
 	if (month < 3)
 		year -= 1;
-	return (year + year / 4 - year / 100 + year / 400 + t[month - 1] + day) % 7;
+
+	if (isJulian) {
+		// Julian
+		return (year + year / 4 + t[month - 1] + day + 5) % 7;
+	}
+	else {
+		// Gregorian (Sakamoto)
+		return (year + year / 4 - year / 100 + year / 400 + t[month - 1] + day) % 7;
+	}
 }
 
 void printHeader(int year, int month)
@@ -67,6 +81,12 @@ bool printMonthDay(int weekDay, int currentWeekDay, int currentMonthDay)
 	}
 }
 
+void printGeorgeXIIIMonth()
+{
+	printHeader(1582, 10);
+	printf("01  02  03  04  15  16  17\n18  19  20  21  22  23  24\n25  26  27  28  29  30  31");
+}
+
 
 void printMonth(int year, int month)
 {
@@ -89,20 +109,39 @@ void printMonth(int year, int month)
 	}
 }
 
-int main(int argc, char *argv[]) 
+bool validateInput(int year, int month)
 {
-	if (argc != 3) 
+	if (year <= 0)
 	{
-		printf("Usage: %s <year> <month>\n", argv[0]);
-		return 1;
+		printf("Year must be greater than 0");
+		return false;
 	}
-	time_t t = time(NULL);
-	struct tm* dateNow = localtime(&t);
-	
+
+	if (month < 1 || month > 12)
+	{
+		printf("Month must be grater than 0 and less than 13");
+		return false;
+	}
+	return true;
+}
+
+int main(int argc, char* argv[]) 
+{
+	if (argc != 3 || argc == 2 && (argv[1] == "help" 
+		|| argv[1] == "--help"))
+	{
+		printf("Usage: cal <year> <month>\n");
+	}
+
 	int year = atoi(argv[1]);
 	int month = atoi(argv[2]);
 
-	printMonth(year,month);
+	if (!validateInput(year, month)) return 1;
+
+	if (year == 1582 && month == 10)
+		printGeorgeXIIIMonth();
+	else
+		printMonth(year,month);
 	
 	return 0;
 }
