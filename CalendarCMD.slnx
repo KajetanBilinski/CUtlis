@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CalendarCMD.vcxproj" />
+  <Project Path="CalendarCMD.vcxproj" Id="3331e464-107f-4906-84c9-b6d59b810b1b" />
 </Solution>
