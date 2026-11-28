@@ -21,6 +21,21 @@ char* getMonthName(int month)
 	}
 	return "";
 }
+
+char* getWeekDayName(int day)
+{
+	switch (day)
+	{
+		case 0: return "Sunday";
+		case 1: return "Monday";
+		case 2: return "Tuesday";
+		case 3: return "Wednesday";
+		case 4: return "Thursday";
+		case 5: return "Friday";
+		case 6: return "Saturday";
+	}
+	return "";
+}
 bool isLeapYear(int year)
 {
 	//Julian
@@ -138,6 +153,17 @@ bool validateMonth(int month)
 	return true;
 }
 
+bool validateDay(int year, int month,int day)
+{
+	int daysInMonth = getDaysInMonth(year, month);
+	if (day < 1 || day > daysInMonth)
+	{
+		printf("Day must be grater than 0 and less than %d", daysInMonth);
+		return false;
+	}
+	return true;
+}
+
 void handleMonth(int year,int month)
 {
 	if (year == 1582 && month == 10)
@@ -153,21 +179,42 @@ void handleYear(int year)
 		printf("\n\n%s\n\n", getMonthName(month));
 		handleMonth(year, month);
 	}
+	
+}
+
+void handleWeekDay(int year,int month, int day)
+{
+	printf("%s",getWeekDayName(getWeekDay(year, month, day)));
 }
 
 int main(int argc, char* argv[]) 
 {
 	if (argc == 2 && (argv[1] == "help" 
-		|| argv[1] == "--help") || argc <2 || argc>3)
+		|| argv[1] == "--help") || argc <2 || argc>4)
 	{
-		printf("Usage: cal <year> <month>\n");
-		printf("Usage: cal <year>\n");
+		printf("USAGE:\n\tcal <year> [month] [day]\n\n");
+		printf("MODES:");
+		printf("\tcal <year>\t\t\tGet year calendar\n");
+		printf("\tcal <year> <month>\t\tGet month calendar\n");
+		printf("\tcal <year> <month> <day>\tGet week day\n");
+		printf("OPTIONS:");
+
 	}
 	int year;
 	int month;
+	int day;
+	if (argc == 4) //weekDay
+	{
+		year = atoi(argv[1]);
+		month = atoi(argv[2]);
+		day = atoi(argv[3]);
+		if (!validateYear(year) || !validateMonth(month) 
+			|| !validateDay(year,month,day))
+			return 1;
+		handleWeekDay(year,month,day);
+	}
 	if (argc == 3) //month
 	{
-		
 		year = atoi(argv[1]);
 		month = atoi(argv[2]);
 		if (!validateYear(year) || !validateMonth(month))
