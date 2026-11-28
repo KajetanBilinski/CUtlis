@@ -66,6 +66,7 @@ bool printMonthDay(int weekDay, int currentWeekDay, int currentMonthDay)
 
 void printGeorgeXIIIMonth(void)
 {
+    printHeader();
     printf("01  02  03  04  15  16  17\n18  19  20  21  22  23  24\n25  26  27  28  29  30  31");
 }
 
@@ -84,6 +85,7 @@ void printMonth(int year, int month)
 
             if (printMonthDay(weekDay, currentWeekDay, currentMonthDay))
             {
+                if (currentMonthDay == lastDay) return;
                 currentMonthDay++;
                 currentWeekDay = getWeekDay(year, month, currentMonthDay);
             }
