@@ -1,10 +1,10 @@
 #include <stdio.h>
-#include <time.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 char* getMonthName(int month)
 {
-	switch (month)
+	switch (month - 1)
 	{
 	case 0: return "January";
 	case 1: return "February";
@@ -21,41 +21,69 @@ char* getMonthName(int month)
 	}
 	return "";
 }
-
-void printHeader(struct tm* date)
+bool isLeapYear(int year)
 {
-	printf("\n%s %d\n\nMon Tue Wed Thu Fri Sat Sun\n", getMonthName(date->tm_mon),date->tm_year+1900);
+	return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
-void printMonthDay(int weekDay, struct tm* date)
+int getDaysInMonth(int year, int month) {
+	int days[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	if (month == 2 && isLeapYear(year))
+		return 29;
+	return days[month - 1];
+}
+
+//using Sakamoto algorithm
+int getWeekDay(int year, int month, int day) { // month: 1–12, day: 1–31
+	static int t[] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
+	if (month < 3)
+		year -= 1;
+	return (year + year / 4 - year / 100 + year / 400 + t[month - 1] + day) % 7;
+}
+
+void printHeader(int year, int month)
+{
+	printf("\n%s %d\n\nMon Tue Wed Thu Fri Sat Sun\n", 
+		getMonthName(month),
+		year);
+}
+
+bool printMonthDay(int weekDay, int currentWeekDay, int currentMonthDay)
 {
 	weekDay += 1;
 	if (weekDay == 7) weekDay = 0;
-	if (weekDay != date->tm_wday)
+	if (weekDay != currentWeekDay)
+	{
 		printf("    ");
+		return false;
+	}
 	else 
 	{
-		if (date->tm_mday < 10)
-			printf("0%d  ", date->tm_mday);
+		if (currentMonthDay < 10)
+			printf("0%d  ", currentMonthDay);
 		else
-			printf("%d  ", date->tm_mday);
-		date->tm_mday++;
-		mktime(date);
+			printf("%d  ", currentMonthDay);
+		return true;
 	}
 }
 
 
-void printMonth(struct tm* date)
+void printMonth(int year, int month)
 {
-	printHeader(date);
-	int startMon = date->tm_mon;
-	while(date->tm_mon == startMon)
+	printHeader(year,month);
+	int currentMonthDay = 1;
+	int currentWeekDay = getWeekDay(year,month, currentMonthDay);
+	int lastDay = getDaysInMonth(year, month);
+	while(currentMonthDay <= lastDay)
 	{
 		for (int weekDay = 0; weekDay < 7; weekDay++)
 		{
-			if (date->tm_mon != startMon) return;
-			printMonthDay(weekDay, date);
-
+			if (currentMonthDay > lastDay) return;
+			if (printMonthDay(weekDay, currentWeekDay, currentMonthDay))
+			{
+				currentMonthDay++;
+				currentWeekDay = getWeekDay(year, month, currentMonthDay);
+			}
 		}
 		printf("\n");
 	}
@@ -71,16 +99,10 @@ int main(int argc, char *argv[])
 	time_t t = time(NULL);
 	struct tm* dateNow = localtime(&t);
 	
-	int year = atoi(argv[1]) - 1900;
-	int month = atoi(argv[2]) - 1;
+	int year = atoi(argv[1]);
+	int month = atoi(argv[2]);
 
-	dateNow->tm_year = year;
-	dateNow->tm_mon = month;
-	dateNow->tm_mday = 1;
-
-	mktime(dateNow);
-
-	printMonth(dateNow);
+	printMonth(year,month);
 	
 	return 0;
 }
