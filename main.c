@@ -197,8 +197,6 @@ int main(int argc, char* argv[])
 		printf("\tcal <year>\t\t\tGet year calendar\n");
 		printf("\tcal <year> <month>\t\tGet month calendar\n");
 		printf("\tcal <year> <month> <day>\tGet week day\n");
-		printf("OPTIONS:");
-
 	}
 	int year;
 	int month;
