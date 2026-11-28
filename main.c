@@ -55,11 +55,9 @@ int getWeekDay(int year, int month, int day) { // month: 1–12, day: 1–31
 	}
 }
 
-void printHeader(int year, int month)
+void printHeader()
 {
-	printf("\n%s %d\n\nMon Tue Wed Thu Fri Sat Sun\n", 
-		getMonthName(month),
-		year);
+	printf("Mon Tue Wed Thu Fri Sat Sun\n");
 }
 
 bool printMonthDay(int weekDay, int currentWeekDay, int currentMonthDay)
@@ -83,14 +81,15 @@ bool printMonthDay(int weekDay, int currentWeekDay, int currentMonthDay)
 
 void printGeorgeXIIIMonth()
 {
-	printHeader(1582, 10);
+	
 	printf("01  02  03  04  15  16  17\n18  19  20  21  22  23  24\n25  26  27  28  29  30  31");
 }
 
 
+
 void printMonth(int year, int month)
 {
-	printHeader(year,month);
+	printHeader();
 	int currentMonthDay = 1;
 	int currentWeekDay = getWeekDay(year,month, currentMonthDay);
 	int lastDay = getDaysInMonth(year, month);
@@ -109,14 +108,28 @@ void printMonth(int year, int month)
 	}
 }
 
-bool validateInput(int year, int month)
+void printYear(int year)
+{
+	for (int month = 1; month <= 12; month++)
+	{
+		if (year == 1582 && month == 10)
+			printGeorgeXIIIMonth();
+		else
+			printMonth(year, month);
+	}
+}
+
+bool validateYear(int year)
 {
 	if (year <= 0)
 	{
 		printf("Year must be greater than 0");
 		return false;
 	}
-
+	return true;
+}
+bool validateMonth(int month)
+{
 	if (month < 1 || month > 12)
 	{
 		printf("Month must be grater than 0 and less than 13");
@@ -125,24 +138,51 @@ bool validateInput(int year, int month)
 	return true;
 }
 
-int main(int argc, char* argv[]) 
+void handleMonth(int year,int month)
 {
-	if (argc != 3 || argc == 2 && (argv[1] == "help" 
-		|| argv[1] == "--help"))
-	{
-		printf("Usage: cal <year> <month>\n");
-	}
-
-	int year = atoi(argv[1]);
-	int month = atoi(argv[2]);
-
-	if (!validateInput(year, month)) return 1;
-
 	if (year == 1582 && month == 10)
 		printGeorgeXIIIMonth();
 	else
-		printMonth(year,month);
-	
+		printMonth(year, month);
+}
+
+void handleYear(int year)
+{
+	for (int month = 1; month <= 12; month++)
+	{
+		printf("\n\n%s\n\n", getMonthName(month));
+		handleMonth(year, month);
+	}
+}
+
+int main(int argc, char* argv[]) 
+{
+	if (argc == 2 && (argv[1] == "help" 
+		|| argv[1] == "--help") || argc <2 || argc>3)
+	{
+		printf("Usage: cal <year> <month>\n");
+		printf("Usage: cal <year>\n");
+	}
+	int year;
+	int month;
+	if (argc == 3) //month
+	{
+		
+		year = atoi(argv[1]);
+		month = atoi(argv[2]);
+		if (!validateYear(year) || !validateMonth(month))
+			return 1;
+		printf("\n%s %d\n\n", getMonthName(month), year);
+		handleMonth(year,month);
+	}
+	else if (argc == 2) //year
+	{
+		year = atoi(argv[1]);
+		if (!validateYear(year))
+			return 1;
+		printf("\nYear %d", year);
+		handleYear(year);
+	}
 	return 0;
 }
 
