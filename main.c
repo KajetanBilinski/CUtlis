@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <string.h>
 
 char* getMonthName(int month)
 {
@@ -143,6 +144,7 @@ bool validateYear(int year)
 	}
 	return true;
 }
+
 bool validateMonth(int month)
 {
 	if (month < 1 || month > 12)
@@ -189,19 +191,20 @@ void handleWeekDay(int year,int month, int day)
 
 int main(int argc, char* argv[]) 
 {
-	if (argc == 2 && (argv[1] == "help" 
-		|| argv[1] == "--help") || argc <2 || argc>4)
+	if (argc == 2 && ((strcmp(argv[1], "help") == 0)
+		|| (strcmp(argv[1], "--help")) == 0) || argc <2 || argc>4)
 	{
 		printf("USAGE:\n\tcal <year> [month] [day]\n\n");
-		printf("MODES:");
+		printf("MODES:\n");
 		printf("\tcal <year>\t\t\tGet year calendar\n");
 		printf("\tcal <year> <month>\t\tGet month calendar\n");
 		printf("\tcal <year> <month> <day>\tGet week day\n");
+		return 0;
 	}
 	int year;
 	int month;
 	int day;
-	if (argc == 4) //weekDay
+	if (argc == 4) //weekday
 	{
 		year = atoi(argv[1]);
 		month = atoi(argv[2]);
