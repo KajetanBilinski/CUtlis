@@ -9,6 +9,7 @@
   <Project Path="calendar/calendar.vcxproj" Id="7eefdb75-a0f6-4f2c-ae0f-aa08789ff15d">
     <BuildType Solution="Debug|x64" Project="Release" />
   </Project>
+  <Project Path="find/find.vcxproj" Id="56f05bda-971a-4cea-b0d6-a776642e2c08" />
   <Project Path="tree/tree.vcxproj" Id="fc10decb-dcce-47b6-9792-caab94155f62">
     <BuildType Solution="Debug|x64" Project="Release" />
   </Project>
