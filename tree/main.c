@@ -13,8 +13,8 @@ void walk(char* path, int level)
 	DIR* dir = opendir(path);
 	if (!dir)
 	{
-		perror("Directory doesn't exists");
-		return 1;
+		perror(path);
+		return;
 	}
 	struct dirent* dp;
 	while ((dp = readdir(dir)) != NULL)
