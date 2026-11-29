@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Elementy rozwiązania/">
+    <File Path="external/dirent-1.26/dirent-1.26/include/dirent.h" />
+  </Folder>
+  <Project Path="calendar/calendar.vcxproj" Id="7eefdb75-a0f6-4f2c-ae0f-aa08789ff15d">
+    <BuildType Solution="Debug|x64" Project="Release" />
+  </Project>
+  <Project Path="tree/tree.vcxproj" Id="fc10decb-dcce-47b6-9792-caab94155f62">
+    <BuildType Solution="Debug|x64" Project="Release" />
+  </Project>
+</Solution>
