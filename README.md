@@ -9,6 +9,7 @@ I started this project because I wanted to give C a try.
 - **cal** - Displays a calendar for a given month or year.
 - **tree** - Displays the directory structure in a simple tree-like format.
 - **find** - Searches for files and directories by name.
+- **cat** - Displays a file content.
 
 ## Development
 
